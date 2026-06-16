@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>简历诊断报告 - {{candidate}}</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background: #f5f7fa;
+            color: #2c3e50;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            padding: 40px;
+        }
+        .header h1 { font-size: 28px; margin-bottom: 8px; }
+        .header .meta { opacity: 0.9; font-size: 14px; }
+        .header .meta span { margin-right: 20px; }
+        .persona-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            margin-top: 8px;
+        }
+        .score-section {
+            display: flex;
+            align-items: center;
+            padding: 30px 40px;
+            border-bottom: 1px solid #eef0f3;
+        }
+        .score-circle {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2196f3, #21cbf3);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            font-weight: bold;
+            margin-right: 30px;
+            box-shadow: 0 4px 12px rgba(33,150,243,0.3);
+        }
+        .score-summary { flex: 1; }
+        .score-summary h2 { color: #2c3e50; margin-bottom: 8px; }
+        .score-summary p { color: #7f8c8d; }
+        .section {
+            padding: 30px 40px;
+            border-bottom: 1px solid #eef0f3;
+        }
+        .section h3 {
+            font-size: 20px;
+            margin-bottom: 16px;
+            color: #2c3e50;
+            display: flex;
+            align-items: center;
+        }
+        .section h3 .icon { margin-right: 8px; font-size: 24px; }
+        .monologue {
+            background: #f8f9fb;
+            border-left: 4px solid #667eea;
+            padding: 16px 20px;
+            border-radius: 4px;
+            font-style: italic;
+            color: #34495e;
+        }
+        ul { list-style: none; padding-left: 0; }
+        ul li {
+            padding: 8px 0 8px 24px;
+            position: relative;
+        }
+        ul li::before {
+            content: "▸";
+            position: absolute;
+            left: 4px;
+            color: #2196f3;
+        }
+        .must-fix-item {
+            background: #fff8f7;
+            border-left: 4px solid #f56c6c;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+        .must-fix-item h4 {
+            color: #c0392b;
+            margin-bottom: 12px;
+        }
+        .rewrite {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 12px;
+            align-items: center;
+            margin-top: 12px;
+        }
+        .rewrite .before, .rewrite .after {
+            padding: 12px;
+            border-radius: 4px;
+            font-size: 13px;
+        }
+        .rewrite .before {
+            background: #fef0f0;
+            border: 1px solid #fab1a0;
+        }
+        .rewrite .after {
+            background: #e6f7ec;
+            border: 1px solid #95de64;
+        }
+        .rewrite .label {
+            font-weight: bold;
+            margin-bottom: 6px;
+        }
+        .rewrite .before .label { color: #c0392b; }
+        .rewrite .after .label { color: #27ae60; }
+        .rewrite pre {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-family: inherit;
+        }
+        .rewrite .arrow {
+            font-size: 24px;
+            color: #95a5a6;
+            text-align: center;
+        }
+        .radar-container {
+            text-align: center;
+            padding: 20px;
+        }
+        .radar-chart {
+            max-width: 400px;
+            height: auto;
+        }
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #95a5a6;
+            font-size: 12px;
+        }
+        @media print {
+            body { background: #fff; padding: 0; }
+            .container { box-shadow: none; }
+            .section { page-break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📋 简历诊断报告</h1>
+            <div class="meta">
+                <span>👤 候选人：<strong>{{candidate}}</strong></span>
+                <span>🎯 目标岗位：<strong>{{target_role}}</strong></span>
+            </div>
+            <div class="persona-badge">
+                🎭 点评人设：<strong>{{persona}}</strong>（{{persona_desc}}）
+            </div>
+        </div>
+
+        <div class="score-section">
+            <div class="score-circle">{{overall_score}}</div>
+            <div class="score-summary">
+                <h2>整体评分</h2>
+                <p>满分 10 分，基于 5 个维度的综合评估</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3><span class="icon">🎭</span>HR 内心戏（6 秒扫描）</h3>
+            <div class="monologue">{{monologue}}</div>
+        </div>
+
+        <div class="section">
+            <h3><span class="icon">✅</span>亮点</h3>
+            <ul>{{highlights}}</ul>
+        </div>
+
+        <div class="section">
+            <h3><span class="icon">⚠️</span>必须改进（影响通过率）</h3>
+            {{must_fix}}
+        </div>
+
+        <div class="section">
+            <h3><span class="icon">💡</span>建议优化（锦上添花）</h3>
+            <ul>{{improvements}}</ul>
+        </div>
+
+        <div class="section">
+            <h3><span class="icon">📊</span>五维评分雷达</h3>
+            <div class="radar-container">
+                {{radar_svg}}
+            </div>
+        </div>
+
+        <div class="section">
+            <h3><span class="icon">📌</span>投递建议</h3>
+            <ul>{{advice}}</ul>
+        </div>
+
+        <div class="footer">
+            <p>报告生成时间：{{date}} | 由 HR Resume Reviewer Skill 生成</p>
+        </div>
+    </div>
+</body>
+</html>
