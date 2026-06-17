@@ -1,4 +1,7 @@
 # 📋 HR Resume Reviewer
+![GitHub stars](https://img.shields.io/github/stars/zjencounter/hr-resume-reviewer?style=social)
+![GitHub release](https://img.shields.io/github/v/release/zjencounter/hr-resume-reviewer)
+![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)
 
 > 一个让 WorkBuddy 化身影资深 HR，从招聘者视角点评用户简历的 Skill。
 
